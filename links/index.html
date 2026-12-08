@@ -2,114 +2,172 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Links | Master Co Group</title>
-<meta name="description" content="Tudo da Master Co Group num lugar só: conversa, abertura de empresa na Flórida e contato.">
-<meta property="og:title" content="Master Co Group">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Links | Master Core</title>
+<meta name="description" content="Tudo da Master Core num lugar só: conversa, abertura de empresa na Flórida e contato.">
+<meta property="og:title" content="Master Core">
 <meta property="og:description" content="Seu negócio nos EUA, com estrutura e tecnologia.">
 <meta property="og:url" content="https://mastercoreus.com/links/">
-<meta property="og:image" content="https://mastercoreus.com/assets/logo.png">
+<meta property="og:image" content="https://mastercoreus.com/assets/logo-mc-escuro.png">
+<meta name="theme-color" content="#0B1D39">
 <link rel="icon" href="/assets/aiputs-128.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
 <script>
-/* Página de links da bio do Instagram (1 de dezembro de 2026).
-   CSS e tema embutidos de propósito: não depende do site.css, que tem mudanças locais ainda não publicadas. */
+/* Página de links da bio do Instagram. Identidade nova (Brand Book Dablion, dezembro de 2026).
+   CSS e tema embutidos de propósito: não depende do site.css. */
 (() => { try { const t = localStorage.getItem("mc-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {} })();
 </script>
 <style>
 :root {
-  --paper: #ffffff; --card: #f6f1e7; --ink: #1c2340; --navy: #2e365b; --soft: #5f6477;
-  --gold: #d9a441; --gold-deep: #8a6420; --rule: #e6e1d6; --line: #d8d1c2;
-  --btn-bg: #1c2340; --btn-fg: #ffffff; --btn-hover: #2e365b; --focus: #1c2340;
-  --serif: "Cormorant Garamond", Georgia, serif;
-  --sans: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --clear: #D0E9FF; --master: #0B1D39; --trust: #173C56; --tech: #4689C7; --core: #52EF86;
+  --bg: #08162e; --ink: #eef6ff; --soft: #a9c6e2; --mute: #7f9cbd;
+  --card: rgba(208,233,255,.06); --card-hover: rgba(208,233,255,.11); --line: rgba(208,233,255,.14);
+  --icon-bg: rgba(70,137,199,.18); --icon: #9fcbf2;
+  --main-bg: var(--core); --main-ink: #06233a; --main-icon-bg: rgba(6,35,58,.12);
+  --curve: rgba(208,233,255,.55); --dot: #ffffff;
+  --glow1: rgba(70,137,199,.55); --glow2: rgba(23,60,86,.9);
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --bg: #eaf4ff; --ink: #0B1D39; --soft: #34506f; --mute: #5d7899;
+  --card: rgba(255,255,255,.88); --card-hover: #ffffff; --line: rgba(11,29,57,.10);
+  --icon-bg: rgba(70,137,199,.14); --icon: #2f6aa3;
+  --main-bg: #0B1D39; --main-ink: #ffffff; --main-icon-bg: rgba(255,255,255,.12);
+  --curve: rgba(11,29,57,.28); --dot: #0B1D39;
+  --glow1: rgba(70,137,199,.40); --glow2: rgba(255,255,255,.95);
   color-scheme: light;
 }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --paper: #12162a; --card: #181d35; --ink: #eef0f7; --navy: #c9cee6; --soft: #9aa0b8;
-  --gold-deep: #e0b25a; --rule: #2c3354; --line: #333b60;
-  --btn-bg: #e0b25a; --btn-fg: #12162a; --btn-hover: #ecc477; --focus: #e0b25a; color-scheme: dark; } }
-:root[data-theme="dark"] {
-  --paper: #12162a; --card: #181d35; --ink: #eef0f7; --navy: #c9cee6; --soft: #9aa0b8;
-  --gold-deep: #e0b25a; --rule: #2c3354; --line: #333b60;
-  --btn-bg: #e0b25a; --btn-fg: #12162a; --btn-hover: #ecc477; --focus: #e0b25a; color-scheme: dark; }
-
-* { box-sizing: border-box; }
-body { margin: 0; min-height: 100vh; background: var(--paper); color: var(--ink);
-  font: 16px/1.5 var(--sans); -webkit-font-smoothing: antialiased; }
-a { color: inherit; }
-:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
-main { max-width: 480px; margin: 0 auto; padding: 28px 20px 40px; }
-
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    --bg: #eaf4ff; --ink: #0B1D39; --soft: #34506f; --mute: #5d7899;
+    --card: rgba(255,255,255,.88); --card-hover: #ffffff; --line: rgba(11,29,57,.10);
+    --icon-bg: rgba(70,137,199,.14); --icon: #2f6aa3;
+    --main-bg: #0B1D39; --main-ink: #ffffff; --main-icon-bg: rgba(255,255,255,.12);
+    --curve: rgba(11,29,57,.28); --dot: #0B1D39;
+    --glow1: rgba(70,137,199,.40); --glow2: rgba(255,255,255,.95);
+    color-scheme: light;
+  }
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--bg); }
+body {
+  min-height: 100vh; min-height: 100dvh; font-family: "DM Sans", system-ui, sans-serif; color: var(--ink);
+  -webkit-font-smoothing: antialiased; position: relative; overflow-x: hidden;
+  background:
+    radial-gradient(700px 520px at 100% 100%, var(--glow1), transparent 70%),
+    radial-gradient(640px 520px at 0% 0%, var(--glow2), transparent 70%),
+    var(--bg);
+}
+/* granulado da textura do Brand Book */
+body::before {
+  content: ""; position: fixed; inset: 0; pointer-events: none; opacity: .09; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.curve { z-index: 0; position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.curve path { stroke: var(--curve); }
+.curve .dot { fill: var(--dot); }
+.curve .halo { stroke: var(--dot); opacity: .3; }
+main { position: relative; z-index: 1; max-width: 460px; margin: 0 auto; padding: 22px 20px 40px; }
 .bar { display: flex; justify-content: flex-end; }
-.theme { display: inline-flex; gap: 2px; padding: 3px; height: 40px; cursor: pointer; background: var(--paper);
-  border: 1px solid var(--line); border-radius: 999px; color: var(--soft); font: 15px/1 var(--sans); }
-.theme span { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 999px; }
-.theme[aria-pressed="false"] .sun, .theme[aria-pressed="true"] .moon { background: var(--btn-bg); color: var(--btn-fg); }
-
-header { text-align: center; padding: 8px 0 28px; }
-.logo { height: 64px; width: auto; display: block; margin: 0 auto 18px; }
-:root[data-theme="dark"] .logo { filter: brightness(0) invert(1); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .logo { filter: brightness(0) invert(1); } }
-h1 { font: 600 34px/1.08 var(--serif); margin: 0 0 10px; letter-spacing: -0.01em; text-wrap: balance; }
-h1 em { color: var(--gold-deep); }
-.sub { color: var(--soft); margin: 0 auto; max-width: 340px; font-size: 15px; }
-
-ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
-.link { display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 14px 18px; border-radius: 16px;
-  background: var(--card); border: 1px solid var(--line); text-decoration: none; transition: border-color .2s, transform .2s; }
-.link:hover { border-color: var(--gold-deep); transform: translateY(-1px); }
-.link.main { background: var(--btn-bg); color: var(--btn-fg); border-color: var(--btn-bg); }
-.link.main:hover { background: var(--btn-hover); }
-.link svg { width: 22px; height: 22px; flex: none; }
-.link .t { display: block; font-weight: 600; font-size: 16px; }
-.link .d { display: block; font-size: 13.5px; color: var(--soft); }
-.link.main .d { color: inherit; opacity: .8; }
-.link .go { margin-left: auto; opacity: .55; }
-
-footer { text-align: center; color: var(--soft); font-size: 12.5px; margin-top: 32px; }
-@media (prefers-reduced-motion: reduce) { .link { transition: none; } .link:hover { transform: none; } }
+.theme {
+  width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: var(--card);
+  color: var(--soft); font-size: 16px; cursor: pointer; display: grid; place-items: center;
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+.theme .moon { display: none; }
+.theme[aria-pressed="true"] .sun { display: none; }
+.theme[aria-pressed="true"] .moon { display: inline; }
+header { text-align: center; padding: 18px 0 30px; }
+.logo { width: 168px; height: auto; display: block; margin: 0 auto 30px; }
+.logo.l { display: none; }
+:root[data-theme="light"] .logo.d { display: none; }
+:root[data-theme="light"] .logo.l { display: block; }
+@media (prefers-color-scheme: light) { :root:not([data-theme]) .logo.d { display: none; } :root:not([data-theme]) .logo.l { display: block; } }
+h1 { font-weight: 600; font-size: 31px; line-height: 1.12; letter-spacing: -.8px; }
+h1 em { font-style: normal; color: var(--core); }
+:root[data-theme="light"] h1 em { color: var(--tech); }
+@media (prefers-color-scheme: light) { :root:not([data-theme]) h1 em { color: var(--tech); } }
+.sub { margin: 14px auto 0; max-width: 340px; font-size: 15.5px; line-height: 1.5; color: var(--soft); }
+.marks { margin-top: 18px; font-size: 13px; letter-spacing: 5px; color: var(--mute); }
+.marks b { color: var(--core); font-weight: 600; }
+ul { list-style: none; display: grid; gap: 12px; }
+.link {
+  display: flex; align-items: center; gap: 14px; padding: 16px 18px; border-radius: 18px;
+  text-decoration: none; color: var(--ink); background: var(--card); border: 1px solid var(--line);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  transition: transform .18s ease, background .18s ease, border-color .18s ease;
+}
+.link:hover { background: var(--card-hover); transform: translateY(-2px); }
+.link:active { transform: scale(.985); }
+.link:focus-visible { outline: 2px solid var(--core); outline-offset: 3px; }
+.ic { flex: none; width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: var(--icon-bg); color: var(--icon); }
+.ic svg { width: 21px; height: 21px; }
+.txt { flex: 1; min-width: 0; }
+.t { display: block; font-weight: 600; font-size: 16.5px; }
+.d { display: block; margin-top: 2px; font-size: 13.5px; color: var(--mute); }
+.go { flex: none; font-size: 18px; color: var(--mute); transition: transform .18s ease; }
+.link:hover .go { transform: translateX(3px); }
+.link.main { background: var(--main-bg); color: var(--main-ink); border-color: transparent; padding: 18px; }
+.link.main .ic { background: var(--main-icon-bg); color: var(--main-ink); }
+.link.main .d, .link.main .go { color: var(--main-ink); opacity: .72; }
+.link.main:hover { background: var(--main-bg); filter: brightness(1.05); }
+footer { margin-top: 34px; text-align: center; font-size: 12.5px; letter-spacing: .3px; color: var(--mute); }
+footer .tag { display: block; margin-bottom: 6px; font-size: 10.5px; letter-spacing: 2.2px; text-transform: uppercase; }
+footer .tag i { display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: var(--core); margin: 0 8px 2px; vertical-align: middle; }
+@media (prefers-reduced-motion: no-preference) {
+  header, li { animation: rise .55s cubic-bezier(.2,.7,.2,1) both; }
+  li:nth-child(1) { animation-delay: .08s; } li:nth-child(2) { animation-delay: .14s; }
+  li:nth-child(3) { animation-delay: .20s; } li:nth-child(4) { animation-delay: .26s; } li:nth-child(5) { animation-delay: .32s; }
+  @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+}
 </style>
 </head>
 <body>
+<svg class="curve" viewBox="0 0 400 860" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <path d="M-20,855 C110,850 200,820 262,770 S350,660 430,630" fill="none" stroke-width="1.4"/>
+  <circle class="halo" cx="318" cy="700" r="13" fill="none"/>
+  <circle class="dot" cx="318" cy="700" r="4.5"/>
+</svg>
 <main>
   <div class="bar"><button class="theme" id="theme" type="button" aria-label="Alternar tema claro e escuro"></button></div>
 
   <header>
-    <img class="logo" src="/assets/logo.png" alt="Master Co Group" width="144" height="64">
-    <h1>Seu negócio nos EUA,<br>com <em>estrutura</em>.</h1>
-    <p class="sub">Organização, back-office e agentes de IA para empresários brasileiros nos Estados Unidos.</p>
+    <img class="logo d" src="/assets/logo-mc-claro.png" alt="Master Co Group" width="600" height="251">
+    <img class="logo l" src="/assets/logo-mc-escuro.png" alt="Master Co Group" width="600" height="251">
+    <h1>Você cuida do negócio.<br><em>A gente cuida do resto.</em></h1>
+    <p class="sub">Estrutura, back-office e agentes de IA para empresários brasileiros nos Estados Unidos.</p>
+    <div class="marks" aria-hidden="true">↗ + × <b>✱</b></div>
   </header>
 
   <ul>
     <li><a class="link main" href="/agenda/">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
-      <span><span class="t">Marcar uma conversa</span><span class="d">30 minutos, sem compromisso</span></span>
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
+      <span class="txt"><span class="t">Marcar uma conversa</span><span class="d">30 minutos, sem compromisso</span></span>
       <span class="go" aria-hidden="true">→</span></a></li>
 
     <li><a class="link" href="/abrir-empresa/">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-6h6v6"/></svg>
-      <span><span class="t">Abrir sua empresa na Flórida</span><span class="d">Formulário de abertura de LLC</span></span>
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-6h6v6"/></svg></span>
+      <span class="txt"><span class="t">Abrir sua empresa na Flórida</span><span class="d">Formulário de abertura de LLC</span></span>
       <span class="go" aria-hidden="true">→</span></a></li>
 
     <li><a class="link" href="/">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>
-      <span><span class="t">Conheça a Master Co</span><span class="d">O que fazemos e como trabalhamos</span></span>
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg></span>
+      <span class="txt"><span class="t">Conheça a Master Core</span><span class="d">O que fazemos e como trabalhamos</span></span>
       <span class="go" aria-hidden="true">→</span></a></li>
 
     <li><a class="link" href="mailto:edgard@mastercoreus.com">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
-      <span><span class="t">Mandar um e-mail</span><span class="d">edgard@mastercoreus.com</span></span>
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
+      <span class="txt"><span class="t">Mandar um e-mail</span><span class="d">edgard@mastercoreus.com</span></span>
       <span class="go" aria-hidden="true">→</span></a></li>
   </ul>
 
-  <footer>© 2026 Master Co Group · Winter Garden, Flórida</footer>
+  <footer><span class="tag">Estrutura<i></i>Back-office<i></i>Tecnologia</span>© 2026 Master Core · Winter Garden, Flórida</footer>
 </main>
 <script>
 (() => {
   const root = document.documentElement, tb = document.getElementById("theme");
-  const isDark = () => root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  const isDark = () => root.dataset.theme ? root.dataset.theme === "dark" : !matchMedia("(prefers-color-scheme: light)").matches;
   tb.innerHTML = '<span class="sun" aria-hidden="true">☀</span><span class="moon" aria-hidden="true">☾</span>';
   const paint = () => tb.setAttribute("aria-pressed", isDark());
   paint();
