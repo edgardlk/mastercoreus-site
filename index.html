@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Master Core: você cuida do negócio, a gente cuida do resto</title>
-<meta name="description" content="Estrutura, back-office e agentes de IA para empresários brasileiros nos Estados Unidos. Criadores do AIPUTS, o copiloto de reuniões.">
+<meta name="description" content="Estrutura, back-office e agentes de IA para empresários brasileiros nos Estados Unidos.">
 <meta property="og:title" content="Master Core">
 <meta property="og:description" content="Você cuida do negócio. A gente cuida do resto.">
 <meta property="og:url" content="https://mastercoreus.com/">
@@ -128,15 +128,12 @@ h2 { margin-top: 12px; font-weight: 600; font-size: clamp(32px, 4vw, 48px); line
 .step h3 { margin-top: 14px; font-size: 22px; font-weight: 600; letter-spacing: -.3px; }
 .step p { margin-top: 10px; font-size: 15.5px; line-height: 1.6; color: var(--soft); }
 
-.split { display: grid; grid-template-columns: 1fr 1.05fr; gap: 64px; align-items: center; }
-.product { display: flex; align-items: center; gap: 14px; }
-.product img { width: 46px; height: 46px; border-radius: 12px; }
-.checks { margin-top: 26px; list-style: none; display: grid; gap: 14px; }
-.checks li { display: flex; gap: 14px; font-size: 16px; line-height: 1.55; color: var(--soft); }
-.checks li::before { content: "✱"; flex: none; color: var(--hl); font-weight: 600; }
-.checks b { color: var(--ink); font-weight: 600; }
-.shot { width: 100%; height: auto; display: block; border-radius: 20px; border: 1px solid var(--shot-frame); box-shadow: 0 30px 80px -30px rgba(4,12,30,.55); }
 
+.tools { margin-top: 44px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+.tl { padding: 28px 28px 30px; border-radius: 22px; background: var(--card); border: 1px solid var(--line); position: relative; }
+.tl::before { content: "✱"; display: block; font-size: 22px; font-weight: 600; color: var(--hl); }
+.tl h3 { margin-top: 14px; font-size: 21px; font-weight: 600; letter-spacing: -.3px; }
+.tl p { margin-top: 10px; font-size: 15.5px; line-height: 1.6; color: var(--soft); }
 /* faixa de contato: sempre escura, nos dois temas */
 .band { margin: 0 auto; max-width: 1120px; padding: 0 24px; }
 .band-in { position: relative; overflow: hidden; border-radius: 32px; padding: 72px 64px; background: linear-gradient(135deg, #0B1D39 0%, #173C56 100%); color: #eef6ff; }
@@ -162,10 +159,9 @@ footer .legal .tag { letter-spacing: 2.4px; text-transform: uppercase; font-size
 footer .legal .tag i { display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: var(--core); margin: 0 9px 2px; vertical-align: middle; }
 
 @media (max-width: 900px) {
-  .cards, .steps { grid-template-columns: 1fr; }
+  .cards, .steps, .tools { grid-template-columns: 1fr; }
   .step + .step { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
   .step { padding-right: 0; padding-bottom: 26px; }
-  .split { grid-template-columns: 1fr; gap: 40px; }
   .band-in { padding: 52px 28px; border-radius: 26px; }
 }
 @media (max-width: 680px) {
@@ -198,7 +194,6 @@ footer .legal .tag i { display: inline-block; width: 5px; height: 5px; border-ra
     </a>
     <nav class="nav" aria-label="Principal">
       <a href="#o-que-fazemos" class="hide-sm">O que fazemos</a>
-      <a href="#aiputs" class="hide-sm">AIPUTS</a>
       <a href="/agenda/" class="btn primary">Conversar</a>
       <button class="theme" id="theme" type="button" aria-label="Alternar tema claro e escuro"></button>
     </nav>
@@ -261,20 +256,29 @@ footer .legal .tag i { display: inline-block; width: 5px; height: 5px; border-ra
     </div>
   </section>
 
-  <section class="block alt" id="aiputs">
-    <div class="wrap split">
-      <div>
-        <div class="product"><img src="/assets/aiputs-128.png" alt=""><div class="kicker">Produto Master Core</div></div>
-        <h2>AIPUTS, o copiloto de reuniões.</h2>
-        <p class="sec-lead">Ele acompanha suas reuniões no Google Meet, sem entrar na sala, e fica do seu lado com alertas, números checados e o histórico de cada cliente.</p>
-        <ul class="checks">
-          <li><span><b>Alerta na hora certa</b> antes de você cair na linha vermelha.</span></li>
-          <li><span><b>Checagem de números</b> contra o que foi dito, o seu briefing e a internet.</span></li>
-          <li><span><b>Resumo com tarefas</b> (quem, o quê, prazo) entregue ao seu sistema.</span></li>
-        </ul>
-        <div class="ctas"><a class="btn ghost" href="/aiputs/">Ver como funciona <span class="arr" aria-hidden="true">→</span></a></div>
+  <section class="block alt" id="ferramentas">
+    <div class="wrap">
+      <div class="kicker">Ferramentas</div>
+      <h2>Assistentes que já trabalham <em>no dia a dia.</em></h2>
+      <p class="sec-lead">Cada empresa recebe o seu, montado com as regras do negócio. Alguns exemplos do que eles fazem hoje:</p>
+      <div class="tools">
+        <article class="tl">
+          <h3>Copiloto de reuniões</h3>
+          <p>Acompanha a reunião no Google Meet, avisa antes de você entrar num assunto delicado, confere números e entrega o resumo com as tarefas de cada um.</p>
+        </article>
+        <article class="tl">
+          <h3>Atendimento no WhatsApp</h3>
+          <p>Responde o cliente na hora, pergunta o que precisa, manda o orçamento com os seus preços e agenda o serviço.</p>
+        </article>
+        <article class="tl">
+          <h3>Documentos e prazos</h3>
+          <p>Lê os e-mails, organiza por cliente, cobra o documento que falta e avisa cada prazo antes de vencer.</p>
+        </article>
+        <article class="tl">
+          <h3>Aluguel por temporada</h3>
+          <p>Responde o hóspede com as instruções de check-in, organiza a limpeza entre uma reserva e outra e só chama você quando precisa.</p>
+        </article>
       </div>
-      <img class="shot" src="/assets/aiputs-alerta.png" alt="Painel do AIPUTS ao lado de uma reunião, mostrando um alerta de linha vermelha" loading="lazy">
     </div>
   </section>
 
@@ -306,9 +310,8 @@ footer .legal .tag i { display: inline-block; width: 5px; height: 5px; border-ra
     </a>
     <nav aria-label="Rodapé">
       <a href="/links/">Links</a>
-      <a href="/aiputs/">AIPUTS</a>
       <a href="/security/">Segurança</a>
-      <a href="/aiputs/privacidade/">Privacidade do AIPUTS</a>
+      <a href="/aiputs/privacidade/">Privacidade</a>
       <a href="https://www.instagram.com/mastercoreus/" target="_blank" rel="noopener">Instagram</a>
     </nav>
     <div class="legal">
