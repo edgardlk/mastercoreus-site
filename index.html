@@ -2,92 +2,331 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Master Co Group: negócios nos EUA com estrutura e tecnologia</title>
-<meta name="description" content="Advisory, back-office e automação com IA para empresários brasileiros nos Estados Unidos. Criadores do AIPUTS, o copiloto de reuniões.">
-<link rel="icon" href="/assets/aiputs-128.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Master Core: você cuida do negócio, a gente cuida do resto</title>
+<meta name="description" content="Estrutura, back-office e agentes de IA para empresários brasileiros nos Estados Unidos. Criadores do AIPUTS, o copiloto de reuniões.">
+<meta property="og:title" content="Master Core">
+<meta property="og:description" content="Você cuida do negócio. A gente cuida do resto.">
+<meta property="og:url" content="https://mastercoreus.com/">
+<meta property="og:image" content="https://mastercoreus.com/assets/logo-mc-escuro.png">
+<meta name="theme-color" content="#0B1D39">
+<link rel="icon" href="/assets/favicon-mc.png">
+<link rel="apple-touch-icon" href="/assets/favicon-mc.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Archivo:wght@400;500;600;700&family=Fragment+Mono&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<script>
+/* Home da Master Core. Identidade nova (Brand Book Dablion, dezembro de 2026).
+   CSS e tema embutidos de propósito, como em /links: não depende do site.css (que ainda serve as páginas antigas). */
+(() => { try { const t = localStorage.getItem("mc-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {} })();
+</script>
+<style>
+:root {
+  --clear: #D0E9FF; --master: #0B1D39; --trust: #173C56; --tech: #4689C7; --core: #52EF86;
+  --bg: #08162e; --bg2: #0B1D39; --ink: #eef6ff; --soft: #a9c6e2; --mute: #7f9cbd;
+  --card: rgba(208,233,255,.05); --card-hover: rgba(208,233,255,.09); --line: rgba(208,233,255,.13);
+  --accent: var(--core); --accent-ink: #06233a; --hl: var(--core);
+  --curve: rgba(208,233,255,.5); --dot: #ffffff;
+  --glow1: rgba(70,137,199,.5); --glow2: rgba(23,60,86,.9);
+  --shot-frame: rgba(208,233,255,.16);
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --bg: #eef6ff; --bg2: #ffffff; --ink: #0B1D39; --soft: #34506f; --mute: #5d7899;
+  --card: #ffffff; --card-hover: #ffffff; --line: rgba(11,29,57,.10);
+  --accent: #0B1D39; --accent-ink: #ffffff; --hl: var(--tech);
+  --curve: rgba(11,29,57,.25); --dot: #0B1D39;
+  --glow1: rgba(70,137,199,.32); --glow2: rgba(255,255,255,.95);
+  --shot-frame: rgba(11,29,57,.10);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    --bg: #eef6ff; --bg2: #ffffff; --ink: #0B1D39; --soft: #34506f; --mute: #5d7899;
+    --card: #ffffff; --card-hover: #ffffff; --line: rgba(11,29,57,.10);
+    --accent: #0B1D39; --accent-ink: #ffffff; --hl: var(--tech);
+    --curve: rgba(11,29,57,.25); --dot: #0B1D39;
+    --glow1: rgba(70,137,199,.32); --glow2: rgba(255,255,255,.95);
+    --shot-frame: rgba(11,29,57,.10);
+    color-scheme: light;
+  }
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--bg); scroll-behavior: smooth; }
+body { font-family: "DM Sans", system-ui, sans-serif; color: var(--ink); background: var(--bg); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+body::before {
+  content: ""; position: fixed; inset: 0; pointer-events: none; opacity: .08; mix-blend-mode: overlay; z-index: 50;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+a { color: inherit; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--accent); color: var(--accent-ink); padding: 8px 14px; border-radius: 10px; z-index: 100; }
+.skip:focus { left: 8px; }
+:focus-visible { outline: 2px solid var(--core); outline-offset: 3px; }
+
+/* topo */
+.top { position: sticky; top: 0; z-index: 20; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  background: color-mix(in srgb, var(--bg) 80%, transparent); border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 70px; gap: 16px; }
+.brand img, footer .brand img { height: 40px; width: auto; display: block; }
+.logo-l { display: none !important; }
+:root[data-theme="light"] .logo-d { display: none !important; } :root[data-theme="light"] .logo-l { display: block !important; }
+@media (prefers-color-scheme: light) { :root:not([data-theme]) .logo-d { display: none !important; } :root:not([data-theme]) .logo-l { display: block !important; } }
+.nav { display: flex; align-items: center; gap: 26px; font-size: 15px; }
+.nav a:not(.btn) { text-decoration: none; color: var(--soft); transition: color .15s; }
+.nav a:not(.btn):hover { color: var(--ink); }
+.nav .btn { padding: 10px 18px; font-size: 14.5px; }
+.theme { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); color: var(--soft); font-size: 16px; cursor: pointer; display: grid; place-items: center; flex: none; }
+.theme .moon { display: none; } .theme[aria-pressed="true"] .sun { display: none; } .theme[aria-pressed="true"] .moon { display: inline; }
+
+/* botões */
+.btn { display: inline-flex; align-items: center; gap: 10px; padding: 15px 24px; border-radius: 999px; font-weight: 600; font-size: 16px; text-decoration: none; border: 1px solid transparent; transition: transform .18s ease, filter .18s ease, background .18s ease; }
+.btn:hover { transform: translateY(-2px); }
+.btn.primary { background: var(--accent); color: var(--accent-ink); }
+.btn.primary:hover { filter: brightness(1.06); }
+.btn.ghost { border-color: var(--line); background: var(--card); color: var(--ink); }
+.btn.ghost:hover { background: var(--card-hover); }
+.btn .arr { transition: transform .18s; } .btn:hover .arr { transform: translateX(3px); }
+
+/* hero */
+.hero { position: relative; overflow: hidden; padding: 110px 0 120px;
+  background: radial-gradient(760px 560px at 92% 95%, var(--glow1), transparent 70%), radial-gradient(800px 600px at 0% 0%, var(--glow2), transparent 70%); }
+.hero .curve { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.curve path { stroke: var(--curve); } .curve .dot { fill: var(--dot); } .curve .halo { stroke: var(--dot); opacity: .3; }
+.hero .wrap { position: relative; }
+.eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; letter-spacing: 2.4px; text-transform: uppercase; color: var(--soft); }
+.eyebrow i { width: 7px; height: 7px; border-radius: 50%; background: var(--core); }
+h1 { margin-top: 22px; font-weight: 600; font-size: clamp(42px, 6.6vw, 82px); line-height: 1.02; letter-spacing: -2.4px; max-width: 900px; }
+h1 em, h2 em { font-style: normal; color: var(--hl); }
+.lead { margin-top: 26px; max-width: 600px; font-size: 19px; line-height: 1.55; color: var(--soft); }
+.ctas { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 12px; }
+.pillars { margin-top: 64px; display: flex; flex-wrap: wrap; gap: 10px 28px; font-size: 13px; font-weight: 500; letter-spacing: 4px; text-transform: uppercase; color: var(--mute); }
+.pillars span::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--core); margin: 0 12px 2px 0; vertical-align: middle; }
+
+/* blocos */
+section.block { padding: 110px 0; position: relative; }
+section.alt { background: var(--bg2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.kicker { font-size: 13px; font-weight: 600; letter-spacing: 2.4px; text-transform: uppercase; color: var(--tech); }
+h2 { margin-top: 12px; font-weight: 600; font-size: clamp(32px, 4vw, 48px); line-height: 1.08; letter-spacing: -1.2px; max-width: 760px; }
+.sec-lead { margin-top: 16px; max-width: 620px; font-size: 17.5px; line-height: 1.6; color: var(--soft); }
+
+.cards { margin-top: 52px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.card { padding: 30px 28px 32px; border-radius: 22px; background: var(--card); border: 1px solid var(--line); transition: transform .2s ease, background .2s ease; }
+.card:hover { transform: translateY(-3px); background: var(--card-hover); }
+.glyph { width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; background: rgba(70,137,199,.14); color: var(--tech); font-size: 28px; font-weight: 500; line-height: 1; }
+.card.core .glyph { background: rgba(82,239,134,.14); color: var(--core); }
+:root[data-theme="light"] .card.core .glyph { color: #1f9d55; }
+@media (prefers-color-scheme: light) { :root:not([data-theme]) .card.core .glyph { color: #1f9d55; } }
+.card h3 { margin-top: 22px; font-size: 21px; font-weight: 600; letter-spacing: -.3px; }
+.card p { margin-top: 10px; font-size: 15.5px; line-height: 1.6; color: var(--soft); }
+.card .sec { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--mute); }
+.card .sec a { color: var(--tech); }
+
+.steps { margin-top: 52px; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); }
+.step { padding: 30px 30px 6px 0; }
+.step + .step { padding-left: 30px; border-left: 1px solid var(--line); }
+.step .n { font-size: 14px; font-weight: 600; color: var(--hl); letter-spacing: 1px; }
+.step h3 { margin-top: 14px; font-size: 22px; font-weight: 600; letter-spacing: -.3px; }
+.step p { margin-top: 10px; font-size: 15.5px; line-height: 1.6; color: var(--soft); }
+
+.split { display: grid; grid-template-columns: 1fr 1.05fr; gap: 64px; align-items: center; }
+.product { display: flex; align-items: center; gap: 14px; }
+.product img { width: 46px; height: 46px; border-radius: 12px; }
+.checks { margin-top: 26px; list-style: none; display: grid; gap: 14px; }
+.checks li { display: flex; gap: 14px; font-size: 16px; line-height: 1.55; color: var(--soft); }
+.checks li::before { content: "✱"; flex: none; color: var(--hl); font-weight: 600; }
+.checks b { color: var(--ink); font-weight: 600; }
+.shot { width: 100%; height: auto; display: block; border-radius: 20px; border: 1px solid var(--shot-frame); box-shadow: 0 30px 80px -30px rgba(4,12,30,.55); }
+
+/* faixa de contato: sempre escura, nos dois temas */
+.band { margin: 0 auto; max-width: 1120px; padding: 0 24px; }
+.band-in { position: relative; overflow: hidden; border-radius: 32px; padding: 72px 64px; background: linear-gradient(135deg, #0B1D39 0%, #173C56 100%); color: #eef6ff; }
+.band-in::after { content: ""; position: absolute; right: -120px; bottom: -160px; width: 480px; height: 480px; border-radius: 50%; background: radial-gradient(circle, rgba(70,137,199,.55), transparent 65%); }
+.band-in .curve { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.band-in .curve path { stroke: rgba(208,233,255,.45); } .band-in .curve .dot { fill: #fff; } .band-in .curve .halo { stroke: #fff; opacity: .3; }
+.band-in > * { position: relative; z-index: 1; }
+.band .kicker { color: #9fcbf2; }
+.band h2 { color: #eef6ff; } .band h2 em { color: #52EF86; }
+.band .sec-lead { color: #a9c6e2; }
+.band .btn.primary { background: #52EF86; color: #06233a; }
+.band .btn.ghost { border-color: rgba(208,233,255,.22); background: rgba(208,233,255,.07); color: #eef6ff; }
+.band .mail { margin-top: 26px; font-size: 15px; color: #a9c6e2; }
+.band .mail a { color: #eef6ff; }
+
+footer { padding: 70px 0 50px; color: var(--mute); font-size: 14px; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 18px 40px; align-items: center; justify-content: space-between; }
+footer .brand img { height: 34px; }
+footer nav { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+footer nav a { text-decoration: none; } footer nav a:hover { color: var(--ink); }
+footer .legal { width: 100%; padding-top: 22px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 13px; }
+footer .legal .tag { letter-spacing: 2.4px; text-transform: uppercase; font-size: 11px; }
+footer .legal .tag i { display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: var(--core); margin: 0 9px 2px; vertical-align: middle; }
+
+@media (max-width: 900px) {
+  .cards, .steps { grid-template-columns: 1fr; }
+  .step + .step { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
+  .step { padding-right: 0; padding-bottom: 26px; }
+  .split { grid-template-columns: 1fr; gap: 40px; }
+  .band-in { padding: 52px 28px; border-radius: 26px; }
+}
+@media (max-width: 680px) {
+  .nav .hide-sm { display: none; }
+  .nav { gap: 12px; }
+  .brand img { height: 34px; }
+  .hero { padding: 64px 0 84px; }
+  h1 { letter-spacing: -1.4px; }
+  .lead { font-size: 17px; }
+  section.block { padding: 80px 0; }
+  .pillars { margin-top: 44px; letter-spacing: 3px; }
+  .band-in .curve { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rise { animation: rise .7s cubic-bezier(.2,.7,.2,1) both; }
+  .d1 { animation-delay: .06s; } .d2 { animation-delay: .14s; } .d3 { animation-delay: .22s; } .d4 { animation-delay: .3s; }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  .pulse { animation: pulse 3.2s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
+  @keyframes pulse { 0%,100% { opacity: .3; transform: scale(1); } 50% { opacity: .06; transform: scale(1.9); } }
+}
+</style>
 </head>
 <body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <header class="top">
   <div class="wrap">
-    <a href="/" aria-label="Master Co Group, início"><img src="/assets/logo.png" alt="Master Co Group"></a>
-    <nav>
+    <a class="brand" href="/" aria-label="Master Core, início">
+      <img class="logo-d" src="/assets/logo-mc-claro.png" alt="Master Co Group" width="600" height="251">
+      <img class="logo-l" src="/assets/logo-mc-escuro.png" alt="Master Co Group" width="600" height="251">
+    </a>
+    <nav class="nav" aria-label="Principal">
       <a href="#o-que-fazemos" class="hide-sm">O que fazemos</a>
-      <a href="/aiputs/">AIPUTS</a>
-      <a href="#contato">Contato</a>
+      <a href="#aiputs" class="hide-sm">AIPUTS</a>
+      <a href="/agenda/" class="btn primary">Conversar</a>
+      <button class="theme" id="theme" type="button" aria-label="Alternar tema claro e escuro"></button>
     </nav>
   </div>
 </header>
 
-<main>
+<main id="conteudo">
   <section class="hero">
+    <svg class="curve" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <path d="M-40,740 C420,730 760,690 1000,580 S1300,320 1500,240" fill="none" stroke-width="1.5"/>
+      <circle class="halo pulse" cx="1186" cy="438" r="18" fill="none" stroke-width="1.2"/>
+      <circle class="dot" cx="1186" cy="438" r="6"/>
+    </svg>
     <div class="wrap">
-      <h1>Seu negócio nos EUA,<br>com <em>estrutura</em> e tecnologia.</h1>
-      <p class="lead">A Master Co Group cuida do que fica por trás da operação de empresários brasileiros nos Estados Unidos: organização, processos, back-office e agentes de inteligência artificial que trabalham pra você.</p>
-      <div class="ctas">
-        <a class="cta" href="https://calendar.app.google/c2jsZHmTpwUzQwAJA">Marcar uma conversa</a>
-        <a class="cta ghost" href="/aiputs/">Conhecer o AIPUTS</a>
+      <div class="eyebrow rise"><i></i>Para empresários brasileiros nos EUA</div>
+      <h1 class="rise d1">Você cuida do negócio.<br><em>A gente cuida do resto.</em></h1>
+      <p class="lead rise d2">A Master Core organiza o que fica por trás da sua operação: estrutura da empresa, rotinas de back-office e assistentes de inteligência artificial que trabalham com as regras do seu negócio.</p>
+      <div class="ctas rise d3">
+        <a class="btn primary" href="/agenda/">Marcar uma conversa <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn ghost" href="https://wa.me/15614182959?text=Oi%2C%20vim%20pelo%20site%20da%20Master%20Core%20e%20queria%20conversar." target="_blank" rel="noopener">Falar no WhatsApp</a>
       </div>
+      <div class="pillars rise d4"><span>Estrutura</span><span>Back-office</span><span>Tecnologia</span></div>
     </div>
   </section>
 
-  <section class="block cream" id="o-que-fazemos">
+  <section class="block alt" id="o-que-fazemos">
     <div class="wrap">
-      <h2>O que fazemos</h2>
-      <div class="grid3">
-        <div>
-          <h3>Advisory e estrutura</h3>
+      <div class="kicker">O que fazemos</div>
+      <h2>Tudo o que toma o seu tempo e não é o seu negócio.</h2>
+      <div class="cards">
+        <article class="card">
+          <div class="glyph" aria-hidden="true">↗</div>
+          <h3>Estrutura</h3>
           <p>Abertura e organização de empresas na Flórida, rotinas administrativas e o caminho certo entre banco, contador e operação.</p>
-        </div>
-        <div>
+        </article>
+        <article class="card">
+          <div class="glyph" aria-hidden="true">+</div>
           <h3>Back-office</h3>
-          <p>Processos do dia a dia que tomam o seu tempo: conciliação, cobranças, documentos, prazos e acompanhamento de pendências.</p>
-        </div>
-        <div>
+          <p>Os processos do dia a dia que tomam o seu tempo: conciliação, cobranças, documentos, prazos e acompanhamento de pendências.</p>
+        </article>
+        <article class="card core">
+          <div class="glyph" aria-hidden="true">✱</div>
           <h3>Agentes de IA</h3>
-          <p>Assistentes que leem e-mail, organizam informação, lembram de compromissos e entregam o trabalho pronto, com a memória do seu negócio.</p>
-          <p>Revisados com acesso verificado de segurança da Anthropic (Cyber Verification Program). <a href="/security/">Como cuidamos dos seus dados</a></p>
-        </div>
+          <p>Assistentes que leem e-mail, organizam informação, lembram de prazos e entregam o trabalho pronto, com a memória do seu negócio.</p>
+          <p class="sec">Revisados com acesso verificado de segurança da Anthropic (Cyber Verification Program). <a href="/security/">Como cuidamos dos seus dados</a></p>
+        </article>
       </div>
     </div>
   </section>
 
-  <section class="block" id="aiputs">
+  <section class="block" id="como-funciona">
+    <div class="wrap">
+      <div class="kicker">Como funciona</div>
+      <h2>Três passos, <em>do seu jeito.</em></h2>
+      <div class="steps">
+        <div class="step"><div class="n">01</div><h3>Entender</h3><p>A gente conversa com você e mapeia onde o seu tempo está indo embora.</p></div>
+        <div class="step"><div class="n">02</div><h3>Montar</h3><p>Organizamos os processos e montamos o assistente com as regras do seu negócio.</p></div>
+        <div class="step"><div class="n">03</div><h3>Entregar funcionando</h3><p>Você recebe tudo rodando e acompanha o resultado, sem precisar virar técnico.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block alt" id="aiputs">
     <div class="wrap split">
       <div>
-        <div class="product-head"><img src="/assets/aiputs-128.png" alt=""><h2>AIPUTS</h2></div>
-        <p class="lead">O copiloto que lembra do que você ia esquecer. Ele acompanha suas reuniões no Google Meet, sem entrar na sala, e fica do seu lado com alertas, números checados e o histórico de cada cliente.</p>
-        <ul class="list">
-          <li><b>Alerta na hora certa</b> antes de você cair na linha vermelha.</li>
-          <li><b>Checagem de números</b> contra o que foi dito, o seu briefing e a internet.</li>
-          <li><b>Resumo com tarefas</b> (quem, o quê, prazo) entregue ao seu sistema.</li>
+        <div class="product"><img src="/assets/aiputs-128.png" alt=""><div class="kicker">Produto Master Core</div></div>
+        <h2>AIPUTS, o copiloto de reuniões.</h2>
+        <p class="sec-lead">Ele acompanha suas reuniões no Google Meet, sem entrar na sala, e fica do seu lado com alertas, números checados e o histórico de cada cliente.</p>
+        <ul class="checks">
+          <li><span><b>Alerta na hora certa</b> antes de você cair na linha vermelha.</span></li>
+          <li><span><b>Checagem de números</b> contra o que foi dito, o seu briefing e a internet.</span></li>
+          <li><span><b>Resumo com tarefas</b> (quem, o quê, prazo) entregue ao seu sistema.</span></li>
         </ul>
-        <div class="ctas"><a class="cta" href="/aiputs/">Ver como funciona</a></div>
+        <div class="ctas"><a class="btn ghost" href="/aiputs/">Ver como funciona <span class="arr" aria-hidden="true">→</span></a></div>
       </div>
       <img class="shot" src="/assets/aiputs-alerta.png" alt="Painel do AIPUTS ao lado de uma reunião, mostrando um alerta de linha vermelha" loading="lazy">
     </div>
   </section>
 
-  <section class="block contact" id="contato">
-    <div class="wrap">
-      <h2>Vamos conversar</h2>
-      <p class="lead">Conte o que está travando o seu negócio nos EUA. Em 30 minutos a gente mostra por onde começar.</p>
-      <div class="ctas">
-        <a class="cta" href="https://calendar.app.google/c2jsZHmTpwUzQwAJA">Marcar uma conversa</a>
+  <section class="block" id="contato">
+    <div class="band">
+      <div class="band-in">
+        <svg class="curve" viewBox="0 0 1100 420" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M-20,410 C380,400 640,360 820,270 S1020,90 1140,40" fill="none" stroke-width="1.4"/>
+          <circle class="halo" cx="930" cy="170" r="14" fill="none"/><circle class="dot" cx="930" cy="170" r="5"/>
+        </svg>
+        <div class="kicker">Vamos conversar</div>
+        <h2>Conte o que está travando.<br><em>A gente mostra por onde começar.</em></h2>
+        <p class="sec-lead">Uma conversa de 30 minutos, sem compromisso.</p>
+        <div class="ctas">
+          <a class="btn primary" href="/agenda/">Marcar uma conversa <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn ghost" href="https://wa.me/15614182959?text=Oi%2C%20vim%20pelo%20site%20da%20Master%20Core%20e%20queria%20conversar." target="_blank" rel="noopener">Falar no WhatsApp</a>
+        </div>
+        <p class="mail">Prefere e-mail? <a href="mailto:contato@mastercoreus.com">contato@mastercoreus.com</a></p>
       </div>
-      <p style="margin-top:22px"><a href="mailto:edgard@mastercoreus.com">edgard@mastercoreus.com</a></p>
     </div>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <span>© 2026 Master Core Group LLC · Winter Garden, Flórida</span>
-    <span><a href="/aiputs/privacidade/">Privacidade do AIPUTS</a></span>
+    <a class="brand" href="/" aria-label="Master Core, início">
+      <img class="logo-d" src="/assets/logo-mc-claro.png" alt="Master Co Group" width="600" height="251">
+      <img class="logo-l" src="/assets/logo-mc-escuro.png" alt="Master Co Group" width="600" height="251">
+    </a>
+    <nav aria-label="Rodapé">
+      <a href="/links/">Links</a>
+      <a href="/aiputs/">AIPUTS</a>
+      <a href="/security/">Segurança</a>
+      <a href="/aiputs/privacidade/">Privacidade do AIPUTS</a>
+      <a href="https://www.instagram.com/mastercoreus/" target="_blank" rel="noopener">Instagram</a>
+    </nav>
+    <div class="legal">
+      <span>© 2026 Master Core Group LLC · Winter Garden, Flórida</span>
+      <span class="tag">Estrutura<i></i>Back-office<i></i>Tecnologia</span>
+    </div>
   </div>
 </footer>
+<script>
+(() => {
+  const root = document.documentElement, tb = document.getElementById("theme");
+  const isDark = () => root.dataset.theme ? root.dataset.theme === "dark" : !matchMedia("(prefers-color-scheme: light)").matches;
+  tb.innerHTML = '<span class="sun" aria-hidden="true">☀</span><span class="moon" aria-hidden="true">☾</span>';
+  const paint = () => tb.setAttribute("aria-pressed", isDark());
+  paint();
+  tb.onclick = () => { const t = isDark() ? "light" : "dark"; root.dataset.theme = t; paint();
+    try { localStorage.setItem("mc-theme", t); } catch (e) {} };
+})();
+</script>
 </body>
 </html>
