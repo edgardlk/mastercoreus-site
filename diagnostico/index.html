@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diagnóstico gratuito · Master Core</title>
+<meta name="description" content="Conte em 2 minutos onde a operação da sua empresa toma o seu tempo. A Master Core devolve um diagnóstico com o que dá pra tirar da sua mesa.">
+<meta property="og:title" content="Diagnóstico gratuito · Master Core">
+<meta property="og:description" content="Em 2 minutos você conta onde perde tempo. A gente mostra o que dá pra tirar da sua mesa.">
+<meta property="og:image" content="https://mastercoreus.com/assets/logo.png">
+<link rel="icon" href="/assets/favicon-mc.png">
+<script src="/assets/mc-theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+  body { background: var(--bg); color: var(--ink); }
+  .top { background: var(--paper); }
+  .top .ver { font: 600 12px var(--mono); color: var(--gold); border: 1px solid var(--gold); border-radius: 999px; padding: 3px 9px; margin-left: auto; margin-right: 10px; }
+  .intro { padding: 52px 0 6px; max-width: 720px; }
+  .intro .eyebrow { font: 600 13px var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--gold-deep); }
+  .intro h1 { font-size: clamp(34px, 5.4vw, 54px); line-height: 1.08; margin: 10px 0 0; letter-spacing: -.02em; }
+  .intro p { color: var(--navy); margin-top: 16px; font-size: 18px; }
+  .promise { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 18px; color: var(--soft); font-size: 15px; }
+  .promise span::before { content: "✓ "; color: var(--gold-deep); font-weight: 700; }
+  form { padding: 14px 0 80px; max-width: 720px; }
+  .card { background: var(--card); border: 1px solid var(--rule); border-radius: 18px; padding: 26px 24px; margin: 18px 0; }
+  .card h2 { font-size: 24px; margin: 0 0 4px; }
+  .card .hint { color: var(--soft); font-size: 15px; margin: 0 0 16px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; }
+  .grid .full { grid-column: 1 / -1; }
+  @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } .card { padding: 20px 16px; } }
+  label { display: block; font-size: 14px; font-weight: 600; color: var(--navy); margin-bottom: 6px; }
+  label small { font-weight: 400; color: var(--soft); }
+  input, select, textarea { width: 100%; font: 16px/1.4 var(--sans); color: var(--ink); background: var(--field);
+    border: 1px solid var(--rule); border-radius: 10px; padding: 12px 13px; }
+  textarea { min-height: 96px; resize: vertical; }
+  input:focus, select:focus, textarea:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+  .q { margin-top: 20px; } .q:first-of-type { margin-top: 0; }
+  .q > .lbl { font-size: 15px; font-weight: 600; color: var(--ink); margin-bottom: 10px; display: block; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { position: relative; }
+  .chip input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+  .chip span { display: inline-block; padding: 10px 15px; border: 1px solid var(--rule); border-radius: 999px; font-size: 15px; background: var(--field); color: var(--ink); transition: background .15s, border-color .15s, color .15s; }
+  .chip input:checked + span { background: var(--btn); border-color: var(--btn); color: var(--btn-ink); }
+  .chip input:focus-visible + span { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .consent { display: flex; gap: 10px; align-items: flex-start; margin-top: 18px; font-size: 14px; color: var(--navy); cursor: pointer; }
+  .consent input { width: auto; margin-top: 3px; }
+  .send { margin-top: 18px; width: 100%; justify-content: center; border: 0; cursor: pointer; font-family: var(--sans); font-size: 17px; }
+  .send[disabled] { opacity: .55; cursor: wait; }
+  .msg { margin-top: 14px; font-weight: 600; }
+  .msg.err { color: var(--err); }
+  .hp { position: absolute; left: -5000px; }
+  .lock { font-size: 14px; color: var(--soft); margin-top: 12px; }
+  .done { display: none; text-align: center; padding: 70px 10px 90px; max-width: 620px; margin: 0 auto; }
+  .done .big { font-size: 54px; }
+  .done h2 { font-size: clamp(30px, 4.6vw, 42px); margin: 10px 0 8px; }
+  .done p { color: var(--navy); }
+  .done .cta { margin-top: 26px; }
+  body.sent .intro, body.sent form { display: none; }
+  body.sent .done { display: block; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a href="/" aria-label="Master Core, início"><img class="logo-d" src="/assets/logo-mc-claro.png" alt="Master Co Group" width="600" height="251"><img class="logo-l" src="/assets/logo-mc-escuro.png" alt="Master Co Group" width="600" height="251"></a>
+    <span class="ver" title="Versão desta página">v1.0</span>
+    <button class="theme" id="theme" type="button" aria-label="Trocar tema claro ou escuro"></button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="intro">
+    <div class="eyebrow">Diagnóstico gratuito</div>
+    <h1>Onde a sua empresa está perdendo tempo?</h1>
+    <p>Conte em 2 minutos como é o dia a dia do seu escritório. A gente analisa e volta com o que dá pra tirar da sua mesa: e-mails, cobranças, documentos e prazos.</p>
+    <div class="promise"><span>Sem custo</span><span>Sem compromisso</span><span>Resposta pelo WhatsApp</span></div>
+  </section>
+
+  <form id="f" novalidate>
+    <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+    <div class="card">
+      <h2>1. Sobre você</h2>
+      <p class="hint">Pra gente saber com quem está falando.</p>
+      <div class="grid">
+        <div><label for="nome">Seu nome</label><input id="nome" maxlength="80" autocomplete="name"></div>
+        <div><label for="empresa">Nome da empresa</label><input id="empresa" maxlength="100" autocomplete="organization"></div>
+        <div><label for="segmento">Segmento</label><input id="segmento" maxlength="80" list="segs" placeholder="Ex.: contabilidade, construção, limpeza"></div>
+        <div><label for="whatsapp">WhatsApp <small>(com DDD)</small></label><input id="whatsapp" type="tel" maxlength="30" autocomplete="tel" placeholder="+1 407 ..."></div>
+        <div class="full"><label for="email">E-mail <small>(opcional)</small></label><input id="email" type="email" maxlength="120" autocomplete="email"></div>
+      </div>
+      <datalist id="segs">
+        <option value="Contabilidade"><option value="Construção e reforma"><option value="Limpeza"><option value="Administração de imóveis">
+        <option value="Imobiliária"><option value="Transporte e logística"><option value="Saúde e estética"><option value="Restaurante e alimentação">
+        <option value="Comércio e loja"><option value="Seguros"><option value="Serviços gerais">
+      </datalist>
+    </div>
+
+    <div class="card">
+      <h2>2. O seu dia a dia</h2>
+      <p class="hint">Marque o que mais toma o seu tempo. Pode marcar mais de um.</p>
+      <div class="q">
+        <span class="lbl" id="l-dores">O que mais pesa hoje?</span>
+        <div class="chips" role="group" aria-labelledby="l-dores">
+          <label class="chip"><input type="checkbox" name="dores" value="email"><span>E-mails</span></label>
+          <label class="chip"><input type="checkbox" name="dores" value="cobranca"><span>Cobrança e contas a receber</span></label>
+          <label class="chip"><input type="checkbox" name="dores" value="documentos"><span>Documentos e papelada</span></label>
+          <label class="chip"><input type="checkbox" name="dores" value="prazos"><span>Prazos e impostos</span></label>
+          <label class="chip"><input type="checkbox" name="dores" value="agenda"><span>Agenda e follow-up</span></label>
+          <label class="chip"><input type="checkbox" name="dores" value="atendimento"><span>Atendimento no WhatsApp</span></label>
+          <label class="chip"><input type="checkbox" name="dores" value="financeiro"><span>Financeiro e conciliação</span></label>
+          <label class="chip"><input type="checkbox" name="dores" value="outro"><span>Outro</span></label>
+        </div>
+      </div>
+      <div class="q">
+        <span class="lbl" id="l-horas">Quantas horas por semana vão nisso?</span>
+        <div class="chips" role="radiogroup" aria-labelledby="l-horas">
+          <label class="chip"><input type="radio" name="horas" value="ate-5"><span>Até 5 h</span></label>
+          <label class="chip"><input type="radio" name="horas" value="5-10"><span>5 a 10 h</span></label>
+          <label class="chip"><input type="radio" name="horas" value="10-20"><span>10 a 20 h</span></label>
+          <label class="chip"><input type="radio" name="horas" value="20+"><span>Mais de 20 h</span></label>
+        </div>
+      </div>
+      <div class="q">
+        <span class="lbl" id="l-tam">Quantas pessoas trabalham na empresa?</span>
+        <div class="chips" role="radiogroup" aria-labelledby="l-tam">
+          <label class="chip"><input type="radio" name="tamanho" value="so-eu"><span>Só eu</span></label>
+          <label class="chip"><input type="radio" name="tamanho" value="2-5"><span>2 a 5</span></label>
+          <label class="chip"><input type="radio" name="tamanho" value="6-20"><span>6 a 20</span></label>
+          <label class="chip"><input type="radio" name="tamanho" value="21+"><span>Mais de 20</span></label>
+        </div>
+      </div>
+      <div class="q">
+        <label for="detalhe">Se pudesse tirar uma coisa da sua mesa amanhã, o que seria? <small>(opcional)</small></label>
+        <textarea id="detalhe" maxlength="1000" placeholder="Ex.: correr atrás de cliente pra mandar documento"></textarea>
+      </div>
+      <label class="consent"><input type="checkbox" id="consent"><span>Autorizo a Master Core a entrar em contato comigo pelo WhatsApp e e-mail sobre este diagnóstico.</span></label>
+      <button class="cta send" id="send" type="submit">Quero meu diagnóstico</button>
+      <div class="msg" id="msg" role="status" aria-live="polite"></div>
+      <p class="lock">🔒 Seus dados ficam com a Master Core e não são compartilhados.</p>
+    </div>
+  </form>
+
+  <section class="done" id="done" aria-live="polite">
+    <div class="big">✓</div>
+    <h2>Recebemos, <span id="dn">obrigado</span>!</h2>
+    <p>A gente vai olhar o que você contou e te chama no WhatsApp em até 1 dia útil.</p>
+    <a class="cta" href="/">Voltar para o site</a>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Master Core Group LLC · Winter Garden, Flórida</span>
+    <nav aria-label="Rodapé"><a href="/links/">Links</a> · <a href="/security/">Segurança</a> · <a href="https://www.instagram.com/mastercoreus/" target="_blank" rel="noopener">Instagram</a></nav>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const API = "https://sign.ellitestay.com/api/intake/diag";
+  const $ = s => document.querySelector(s);
+  const qs = new URLSearchParams(location.search);
+  const utm = {};
+  ["source", "medium", "campaign", "term"].forEach(k => { const v = qs.get("utm_" + k); if (v) utm[k] = v; });
+  if (qs.get("gclid")) utm.gclid = qs.get("gclid");
+  try { if (Object.keys(utm).length) sessionStorage.setItem("mc-utm", JSON.stringify(utm)); else Object.assign(utm, JSON.parse(sessionStorage.getItem("mc-utm") || "{}")); } catch (e) {}
+  const test = qs.has("teste");
+  const msg = $("#msg"), btn = $("#send");
+  const fail = (t, el) => { msg.className = "msg err"; msg.textContent = t; if (el) el.focus(); };
+  const val = id => $("#" + id).value.trim();
+  const picked = n => [...document.querySelectorAll(`input[name="${n}"]:checked`)].map(i => i.value);
+
+  $("#f").addEventListener("submit", async e => {
+    e.preventDefault(); msg.textContent = "";
+    if (val("nome").length < 2) return fail("Coloque o seu nome.", $("#nome"));
+    if (val("empresa").length < 2) return fail("Coloque o nome da empresa.", $("#empresa"));
+    if (val("segmento").length < 2) return fail("Diga o segmento da empresa.", $("#segmento"));
+    if (val("whatsapp").replace(/\D/g, "").length < 10) return fail("Coloque o WhatsApp com DDD.", $("#whatsapp"));
+    if (!$("#consent").checked) return fail("Marque a caixa de autorização para a gente entrar em contato.", $("#consent"));
+    const body = { nome: val("nome"), empresa: val("empresa"), segmento: val("segmento"), whatsapp: val("whatsapp"),
+      email: val("email"), dores: picked("dores"), horas: picked("horas")[0] || "", tamanho: picked("tamanho")[0] || "",
+      detalhe: val("detalhe"), consent: true, utm, pagina: location.href.slice(0, 200), test,
+      website: document.querySelector('[name="website"]').value };
+    btn.disabled = true; btn.textContent = "Enviando...";
+    try {
+      const r = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || !j.ok) throw new Error(j.error || "Não conseguimos enviar agora. Tente de novo em um minuto.");
+      $("#dn").textContent = body.nome.split(" ")[0];
+      document.body.classList.add("sent"); scrollTo(0, 0);
+      (window.dataLayer = window.dataLayer || []).push({ event: "lead_diagnostico", lead_id: j.id, segmento: body.segmento });
+    } catch (err) {
+      fail(err.message || "Não conseguimos enviar agora. Tente de novo em um minuto.");
+      btn.disabled = false; btn.textContent = "Quero meu diagnóstico";
+    }
+  });
+})();
+</script>
+</body>
+</html>
